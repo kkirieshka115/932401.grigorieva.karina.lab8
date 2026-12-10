@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANUL — Ресторан авторской кухни Сибири</title>
+    <link rel="icon" type="image/jpeg" href="/images/manul-icon.jpg">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand">
+                <span class="brand-title">MANUL</span>
+                <span class="brand-sub">Охотный ряд, 2 • Москва</span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="/" class="nav-link active">Для гостей</a>
+                <a href="/admin.html" class="nav-link">Панель хостес</a>
+                <a href="/api/reservations" target="_blank" class="nav-link">API JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-header">
+                    <h1 class="hero-headline">MANUL — СОВРЕМЕННЫЙ ВЗГЛЯД НА КУХНЮ НАРОДОВ СИБИРИ</h1>
+                    <p class="hero-sub">Стираем грань между модным и настоящим через подлинный вкус и преемственность.</p>
+                </div>
+
+                <div class="hero-main-photo-wrap">
+                    <img src="/images/hero-hall.jpg" alt="Зал ресторана MANUL" class="hero-main-photo">
+                </div>
+
+                <div class="action-bar">
+                    <span class="action-hint">Всегда рады постоянным посетителям и новым гостям</span>
+                    <button type="button" id="open-booking-btn" class="btn btn-primary">Запланировать визит</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section" aria-label="Интерьер ресторана">
+            <div class="container">
+                <div class="gallery-grid">
+                    <article class="gallery-card">
+                        <div class="gallery-photo-wrap">
+                            <img src="/images/gallery-lamps.jpg" alt="Тёплый свет пушистых абажуров в зале MANUL">
+                        </div>
+                        <div class="gallery-caption">
+                            <h3>Тактильность и свет</h3>
+                            <p>Мягкий рассеянный свет меховых абажуров и природные фактуры создают камерную тишину в центре столицы.</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card">
+                        <div class="gallery-photo-wrap">
+                            <img src="/images/gallery-sofas.jpg" alt="Уютные кремовые диваны и натуральное дерево">
+                        </div>
+                        <div class="gallery-caption">
+                            <h3>Природные материалы</h3>
+                            <p>Массив сибирского дерева, необработанный камень и тёплый текстиль без лишнего глянца.</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card">
+                        <div class="gallery-photo-wrap">
+                            <img src="/images/gallery-window.jpg" alt="Фирменное окно в форме глаза манула">
+                        </div>
+                        <div class="gallery-caption">
+                            <h3>Взгляд манула</h3>
+                            <p>Архитектурный акцент зала — панорамное окно-глаз с видом на вечернюю Москву.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="booking-dialog" class="manul-dialog">
+        <div class="dialog-overlay-tint">
+            <div class="dialog-header">
+                <div>
+                    <h2 class="dialog-title">Забронировать стол</h2>
+                    <div class="dialog-subtitle">MANUL • Охотный ряд, 2</div>
+                </div>
+                <button type="button" id="close-booking-btn" class="close-dialog-btn" aria-label="Закрыть">&times;</button>
+            </div>
+
+            <div class="availability-card" aria-live="polite">
+                <div class="availability-info">
+                    <span id="avail-text">Проверка доступности столиков...</span>
+                    <span id="avail-counter"></span>
+                </div>
+                <div class="availability-bar">
+                    <div id="avail-fill" class="availability-progress"></div>
+                </div>
+            </div>
+
+            <div id="guest-alert" class="alert-banner" role="alert"></div>
+
+            <form id="booking-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group form-full">
+                        <label class="form-label" for="guest-name">Имя гостя <span>*</span></label>
+                        <input type="text" id="guest-name" class="input-field" placeholder="Как к вам обращаться?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="guest-phone">Номер телефона</label>
+                        <input type="tel" id="guest-phone" class="input-field" placeholder="+7 (999) 000-00-00">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="guest-email">Электронная почта</label>
+                        <input type="email" id="guest-email" class="input-field" placeholder="guest@example.ru">
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label" id="party-label">Количество персон</span>
+                        <div class="stepper-control" role="group" aria-labelledby="party-label">
+                            <button type="button" id="party-minus" class="stepper-btn" aria-label="Уменьшить">-</button>
+                            <div id="party-display" class="stepper-num">1</div>
+                            <button type="button" id="party-plus" class="stepper-btn" aria-label="Увеличить">+</button>
+                        </div>
+                        <input type="hidden" id="guest-party" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="guest-datetime">Дата и время визита <span>*</span></label>
+                        <input type="datetime-local" id="guest-datetime" class="input-field" required>
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label class="form-label" for="guest-comment">Комментарий к бронированию</label>
+                        <textarea id="guest-comment" class="input-field" rows="3" placeholder="Особые пожелания к посадке или поводу визита"></textarea>
+                    </div>
+                </div>
+
+                <div class="dialog-footer">
+                    <p class="legal-notice">Нажимая кнопку, вы подтверждаете корректность контактных данных для связи с хостес.</p>
+                    <button type="submit" id="submit-booking-btn" class="btn btn-primary">Забронировать</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="manul-dialog">
+        <div class="dialog-overlay-tint">
+            <div class="dialog-header">
+                <div>
+                    <h2 class="dialog-title">Подтверждение визита</h2>
+                    <div class="dialog-subtitle">Проверьте данные бронирования</div>
+                </div>
+            </div>
+
+            <div id="receipt-box" class="receipt-summary"></div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <button type="button" id="cancel-confirm-btn" class="btn btn-outline btn-sm">Изменить</button>
+                <button type="button" id="send-confirm-btn" class="btn btn-primary btn-sm">Подтвердить</button>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>MANUL • Система бронирования столиков</span>
+            <span>Лабораторная работа №8 • Григорьева Карина, гр. 932401</span>
+        </div>
+    </footer>
+
+    <script src="/client.js"></script>
+</body>
+</html>
