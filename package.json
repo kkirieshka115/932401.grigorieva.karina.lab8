@@ -1,0 +1,13 @@
+{
+  "name": "manul-reservation-system",
+  "version": "1.0.0",
+  "description": "Система бронирования столиков ресторана MANUL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
